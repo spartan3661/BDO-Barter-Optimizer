@@ -1,0 +1,209 @@
+/* --- Base Theme --- */
+:root {
+  --bg: #0e1422;
+  --panel: #121a2b;
+  --panel-2: #18243a;
+  --text: #e8eefc;
+  --muted: #9fb0d4;
+  --accent: #4f86ff;
+  --border: #23324e;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 20% -10%, #111a2e 0%, var(--bg) 60%) fixed;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.45;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Site Layout --- */
+.site {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(20, 28, 46, 0.8) 0%, rgba(14, 20, 34, 0.6) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.logo {
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b5fb1, #4f86ff);
+  box-shadow: var(--shadow);
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+
+.titles p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px 40px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 500px;
+}
+
+.card-header {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.card-header .muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.graph-wrap {
+  padding: 12px;
+}
+
+/* --- Graph Panel --- */
+.graph-card {
+  display: grid;
+  grid-template-rows: auto 500px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(12, 18, 32, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.toolbar .left,
+.toolbar .right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0f1726;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .06s ease, background .2s ease, border-color .2s ease;
+}
+
+.btn:hover {
+  background: #152033;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.chk,
+.sel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sel select {
+  background: #0f1726;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+/* Cytoscape Canvas */
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background:
+    radial-gradient(600px 400px at 80% -10%, rgba(80, 120, 255, 0.08) 0%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(800px 500px at 10% 120%, rgba(80, 120, 255, 0.06) 0%, rgba(0, 0, 0, 0) 60%),
+    #0f1626;
+}
+
+/* Active highlights */
+.cy-active,
+.active {
+  filter: brightness(1.15);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  padding: 12px 20px 24px;
+  text-align: center;
+}
